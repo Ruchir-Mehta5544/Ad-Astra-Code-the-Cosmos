@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stellar Evolution Simulator</title>
+    <style>
+        body {
+            overflow: hidden;
+            background-color: #000;
+            color: #ddd;
+            font-family: "Poppins", sans-serif;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(15, 15, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 25px;
+            /* box-shadow: 0 0 25px rgba(255, 255, 255, 0.05); */
+            backdrop-filter: blur(8px);
+            color: white;
+            max-width: 250px;
+        }
+
+        #controls h2 {
+            margin: 0 0 10px;
+            color: white;
+            /* text-shadow: 0 0 6px rgba(242, 235, 136, 0.4); */
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            /* color: #ccc; */
+        }
+
+        input[type="number"],
+        input[type="range"] {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        input[type="range"] {
+            cursor: pointer;
+                accent-color: #f2eb88;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: #eee;
+            padding: 4px 6px;
+            font-size: 0.85rem;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(242, 235, 136, 0.6); 
+        } 
+
+        button {
+            margin: 5px 0;
+            padding: 8px;
+            width: 100%;
+            background: #604a86;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(15, 15, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 25px;
+            color: white;
+            min-width: 250px;
+        }
+
+        .info-item {
+            margin: 10px 0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #f2eb88;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="controls">
+        <h2>Stellar Parameters</h2>
+
+        <label>Time (Million Years):
+            <input type="number" id="time-input" value="1" step="1" min="1" max="333">
+            <input type="range" id="time-slider" value="1" step="1" min="1" max="333">
+        </label>
+
+
+        <button id="initialize-btn">Initialize Star</button>
+        <button id="start">Start Evolution</button>
+
+        <div id="status" style="margin-top: 10px; font-size: 12px;"></div>
+    </div>
+
+    <div id="info-panel">
+        <h2>Current State</h2>
+        <div class="info-item">
+            <span class="info-label">Radius:</span>
+            <span id="radius-display"></span> R<sub>☉</sub>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Luminosity:</span>
+            <span id="luminosity-display"></span> L<sub>☉</sub>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Temperature:</span>
+            <span id="temperature-display"></span> K
+        </div>
+        <div class="info-item">
+            <span class="info-label">Age:</span>
+            <span id="age-display"></span> years
+        </div>
+        <div class="info-item">
+            <span class="info-label">Mass:</span>
+            <span id="mass-display"></span> M<sub>☉</sub>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.121.1/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.121.1/examples/js/controls/OrbitControls.js"></script>
+    <script src="stellar-visualization.js"></script>
+</body>
+
+</html>
